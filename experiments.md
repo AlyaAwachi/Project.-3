@@ -43,3 +43,12 @@
 - **Kaggle score (MAE):** 120.71 (Submission 3: 128.44)
 - **What I learned:** Changing the model helped much more than changing the columns (about 17 BHD better than Linear Regression). The error was lowest at k = 7 and rose for both smaller and larger k. Validation and Kaggle scores matched closely, so the validation split is reliable.
 | 5 | KNN (k = 7), log target | 120.73 | 120.71 |
+
+
+## Submission 5 (Experiment 6): KNN tuned with GridSearchCV
+
+- **What changed:** Used GridSearchCV (5-fold cross-validation, scored with MAE) to try k = 5, 7, 9, weights uniform/distance and p = 1/2. Best settings: k = 7, p = 1 (Manhattan distance), uniform weights.
+- **Why:** To tune the best model so far instead of guessing the settings by hand.
+- **Validation MAE:** 120.37 (Experiment 5: 120.73)
+- **Kaggle score (MAE):** 120.20 (Submission 4: 120.71)
+- **What I learned:** Tuning gave only a very small gain, so KNN was already close to its best with these columns. Further improvement will probably need better data (outliers, features) rather than more tuning.
