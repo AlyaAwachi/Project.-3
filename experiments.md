@@ -34,3 +34,12 @@
 - **Kaggle score (MAE):** 128.44 (Submission 2: 130)
 - **What I learned:** The extra columns gave only a small gain (about 1 BHD on validation). Linear Regression can only draw straight lines, so it may not use these columns fully. 
 - | 4 | Linear Regression + furnished, include_w_e | 138.13 | 128.44 |
+
+## Submission 4 (Experiment 5): KNN Regression
+
+- **What changed:** Replaced Linear Regression with KNeighborsRegressor. Same columns as Experiment 4 (including `furnished` and `include_w_e`), same log(rent) target, with StandardScaler added because KNN uses distances. Tried k = 3, 5, 7, 9, 11, 15 and 21 and picked k = 7.
+- **Why:** Linear models gave only small gains from extra columns, so I tried a model that does not assume a straight-line relationship. KNN predicts from similar listings.
+- **Validation MAE:** 120.73 (Experiment 4: 138.13)
+- **Kaggle score (MAE):** 120.71 (Submission 3: 128.44)
+- **What I learned:** Changing the model helped much more than changing the columns (about 17 BHD better than Linear Regression). The error was lowest at k = 7 and rose for both smaller and larger k. Validation and Kaggle scores matched closely, so the validation split is reliable.
+| 5 | KNN (k = 7), log target | 120.73 | 120.71 |
