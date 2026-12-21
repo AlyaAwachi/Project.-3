@@ -23,3 +23,4 @@
 - **Validation MAE:** 139.19 (Experiment 2: 139.19)
 - **Kaggle score:** not submitted, because predictions are almost identical to Submission 2.
 - **What I learned:** Ridge made no real difference. With only 6 features and about 22,000 rows, the model was not overfitting, so regularization has little to fix. Bigger gains will probably need better features rather than a different linear model.
+(| 3 | Ridge with scaling (log target) | 139.19 | not submitted |)
