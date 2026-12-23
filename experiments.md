@@ -52,3 +52,12 @@
 - **Validation MAE:** 120.37 (Experiment 5: 120.73)
 - **Kaggle score (MAE):** 120.20 (Submission 4: 120.71)
 - **What I learned:** Tuning gave only a very small gain, so KNN was already close to its best with these columns. Further improvement will probably need better data (outliers, features) rather than more tuning.
+
+## Experiment 7: Decision Tree Regressor
+
+- **What changed:** Replaced the earlier models with DecisionTreeRegressor (same one-hot features as Experiments 1 to 3, log(rent) target). Followed the class steps: fit, check feature importances, evaluate, tune max_depth from 1 to 29.
+- **Why:** Trees do not assume a straight-line relationship, and a single tree is the building block of Random Forest, which we covered in class.
+- **Validation MAE:** 124.07 at max_depth = 29 (max_depth = 4 gave 153.08)
+- **Kaggle score:** not submitted, because it is worse than KNN (120.20).
+- **What I learned:** Feature importance showed that the tree relies mostly on area (0.69) and bathrooms (0.26). Shallow trees underfit and deep trees overfit, since the training error keeps falling while the validation error flattens.
+| 7 | Decision Tree (max_depth = 29), log target | 124.07 | not submitted |
