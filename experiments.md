@@ -72,3 +72,14 @@
 - **What I learned:** The forest was the best model so far even with default settings. Area (0.53) and bathrooms (0.22) were the most important features, but importance was spread across more columns than in a single tree. The training MAE is much lower than the validation MAE, so some overfitting remains and tuning could help.
 - | 8 | Random Forest (100 trees), log target | 115.93 | 113.66 |
 
+
+## Submission 7 (Experiment 9): Random Forest + furnished, include_w_e
+
+- **What changed:** Added `furnished` and `include_w_e` to the Random Forest (blank values filled with "missing"). Used OneHotEncoder and ColumnTransformer inside a Pipeline. Same forest as Experiment 8 (100 trees, random_state = 42, log(rent) target).
+- **Why:** These two columns helped slightly in the Linear Regression and KNN experiments, and this builds the Pipeline setup that the next experiments reuse.
+- **Validation MAE:** 114.57 (Experiment 8: 115.93). Train MAE: 69.31.
+- **Kaggle score (MAE):** 113.58 (Submission 6: 113.66)
+- **What I learned:** The validation score improved by about 1.4, but Kaggle improved by only 0.08, so the two columns add very little for a Random Forest. The training MAE is far below the validation MAE, so the forest still overfits
+
+| 9 | Random Forest + furnished, include_w_e | 114.57 | 113.58 |
+
