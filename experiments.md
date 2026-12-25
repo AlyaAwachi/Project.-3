@@ -83,3 +83,11 @@
 
 | 9 | Random Forest + furnished, include_w_e | 114.57 | 113.58 |
 
+## Submission 8 (Experiment 10): Random Forest + area, location
+
+- **What changed:** Added `area` (204 sub-area names) and `location` (blank values filled with "missing") to the Random Forest from Experiment 9. Same Pipeline setup, 100 trees, random_state = 42, log(rent) target.
+- **Why:** City is a coarse location, and rent depends strongly on where a property is. `area` and `location` describe the place more precisely, and my column tests showed them as the biggest single gain.
+- **Validation MAE:** 110.72 (Experiment 9: 114.57). Train MAE: 62.65.
+- **Kaggle score (MAE):** 108.76 (Submission 7: 113.58)
+- **What I learned:** More precise location information gave the biggest improvement from a column change so far (about 4 to 5 BHD on both validation and Kaggle). The forest still overfits (train MAE far below validation MAE)
+| 10 | Random Forest + area, location | 110.72 | 108.76 |
