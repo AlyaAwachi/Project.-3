@@ -61,3 +61,14 @@
 - **Kaggle score:** not submitted, because it is worse than KNN (120.20).
 - **What I learned:** Feature importance showed that the tree relies mostly on area (0.69) and bathrooms (0.26). Shallow trees underfit and deep trees overfit, since the training error keeps falling while the validation error flattens.
 | 7 | Decision Tree (max_depth = 29), log target | 124.07 | not submitted |
+
+
+## Submission 6 (Experiment 8): Random Forest Regressor
+
+- **What changed:** Replaced the earlier models with RandomForestRegressor (n_estimators = 100, random_state = 42), using the one-hot features from Experiments 1 to 3 (6 columns) and the log(rent) target. Followed the class steps: instantiate, fit, predict, evaluate, feature importances.
+- **Why:** A single deep decision tree overfit (Experiment 7). A Random Forest averages many trees, which reduces overfitting, and it can capture non-linear patterns that Linear Regression cannot.
+- **Validation MAE:** 115.93 (train MAE 82.92; best KNN 120.37; best single tree 124.07)
+- **Kaggle score (MAE):** 113.66 (Submission 5: 120.20)
+- **What I learned:** The forest was the best model so far even with default settings. Area (0.53) and bathrooms (0.22) were the most important features, but importance was spread across more columns than in a single tree. The training MAE is much lower than the validation MAE, so some overfitting remains and tuning could help.
+- | 8 | Random Forest (100 trees), log target | 115.93 | 113.66 |
+
