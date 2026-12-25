@@ -91,3 +91,13 @@
 - **Kaggle score (MAE):** 108.76 (Submission 7: 113.58)
 - **What I learned:** More precise location information gave the biggest improvement from a column change so far (about 4 to 5 BHD on both validation and Kaggle). The forest still overfits (train MAE far below validation MAE)
 | 10 | Random Forest + area, location | 110.72 | 108.76 |
+
+## Submission 9 (Experiment 11): Random Forest + coordinates, agency, amenity count
+
+- **What changed:** Added `latitude` and `longitude` (blanks filled with -1 so trees can treat "no coordinates" as its own group), `agency` (blanks filled with "missing") and a new column `amenity_count` (number of items in the amenities text). Same Pipeline, 100 trees, random_state = 42, log(rent) target.
+- **Why:** Exact position, the agency's pricing habits and the number of amenities all say something about rent that the earlier columns did not.
+- **Validation MAE:** 106.33 (Experiment 10: 110.72). Train MAE: 49.72.
+- **Kaggle score (MAE):** 106.06 (Submission 8: 108.76)
+- **What I learned:** More informative columns kept helping, and Kaggle agreed with validation. The training MAE (49.72) is far below the validation MAE, so the forest overfits more as columns are added. Next: turn individual amenities into yes/no columns, then tune the forest.
+| 11 | Random Forest + coordinates, agency, amenity count | 106.33 | 106.06 |
+
