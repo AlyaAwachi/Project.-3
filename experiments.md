@@ -101,3 +101,13 @@
 - **What I learned:** More informative columns kept helping, and Kaggle agreed with validation. The training MAE (49.72) is far below the validation MAE, so the forest overfits more as columns are added. Next: turn individual amenities into yes/no columns, then tune the forest.
 | 11 | Random Forest + coordinates, agency, amenity count | 106.33 | 106.06 |
 
+
+## Submission 10 (Experiment 12): Random Forest + amenity flags
+
+- **What changed:** Added one 0/1 column for each of the 25 different amenities (1 = the listing has it), on top of all the columns from Experiment 11.
+- **Why:** The amenity count only says how many amenities a listing has. The flags tell the model which ones, such as Shared Pool or Security.
+- **Validation MAE:** 105.26 (Experiment 11: 106.33). Train MAE: 48.93.
+- **Kaggle score (MAE):** 104.47 (Submission 9: 106.06)
+- **What I learned:** The gain was small (about 1 BHD on validation, 1.6 on Kaggle), because the amenity count already held most of the information. Next: tune the forest and try Gradient Boosting.
+| 12 | Random Forest + amenity flags | 105.26 | 104.47 |
+
