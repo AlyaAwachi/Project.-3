@@ -51,7 +51,7 @@ I started from a simple baseline and changed one thing at a time, using the vali
 | # | Experiment | Validation MAE | Kaggle score |
 |---|---|---|---|
 | 1 | Linear Regression (6 columns) | 141.58 | 142.46 |
-| 2 | Linear Regression on log(rent) | 139.19 | ~130 [check the exact score] |
+| 2 | Linear Regression on log(rent) | 139.19 | ~130.71 |
 | 3 | Ridge with scaling | 139.19 | not submitted |
 | 4 | Linear Regression + `furnished`, `include_w_e` | 138.13 | 128.44 |
 | 5 | KNN (k = 7) | 120.73 | 120.71 |
@@ -81,4 +81,4 @@ I started from a simple baseline and changed one thing at a time, using the vali
 Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn.
 
 ## Author
-[Your name], Machine Learning course, Project 3
+Alya Awachi, Machine Learning course, Project 3
